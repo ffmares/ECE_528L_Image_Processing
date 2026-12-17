@@ -44,7 +44,7 @@ Procedure for Task 6.1:
 Results of Task 6.1:
 | | |
 |:-------------------------:|:-------------------------:|
-|<img width="1604" alt="screen shot" src="img/original_cat.jpeg"> S1: Original Cat |<img width="250" alt="screen shot" src="img/original_pikachu.jpeg"> S1: Original Pikachu|   
+|<img width="1604" alt="screen shot" src="img/original_cat.jpeg"> S1: Original Cat |<img width="1000" alt="screen shot" src="img/original_pikachu.jpeg"> S1: Original Pikachu|   
 | <img width="1604" alt="screen shot" src="img/sobel_cat.jpeg"> S2: Sobel Cat|<img width="1350" alt="screen shot" src="img/sobel_pikachu.jpeg"> S2: Sobel Pikachu|
 
 This is the output of Task 6.2:
@@ -54,7 +54,7 @@ Results of Task 6.2:
 
 | | | |
 |:-------------------------:|:-------------------------:|:-------------------------:|
-|<img width="1604" alt="screen shot" src="img/original_cat.jpeg"> S1: Original Cat|<img width="170" alt="screen shot" src="img/original_pikachu.jpeg"> S1: Original Pikachu| <img width="1350" alt="screen shot" src="img/name_favcolor.jpeg">  S2(again): Name and Color|  
+|<img width="1604" alt="screen shot" src="img/original_cat.jpeg"> S1: Original Cat|<img width="1000" alt="screen shot" src="img/original_pikachu.jpeg"> S1: Original Pikachu| <img width="1350" alt="screen shot" src="img/name_favcolor.jpeg">  S2(again): Name and Color|  
 | <img width="1604" alt="screen shot" src="img/sobel_cat.jpeg"> S2: Sobel Cat|<img width="1350" alt="screen shot" src="img/sobel_pikachu.jpeg"> S2: Sobel Pikachu|
 
 
