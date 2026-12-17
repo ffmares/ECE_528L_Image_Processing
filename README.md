@@ -42,20 +42,23 @@ Procedure for Task 6.1:
 - The cat image is shown after the LCD tests → Pressing S2 shows the edges of the cat image → Pressing S1 shows the Pikachu image → Pressing S2 show
 
 Results of Task 6.1:
-![original cat](images/results/.png)
-![sobel cat](images/results/.png)
-![original pikachu](images/results/.png)
-![sobel pikachu](images/results/.png)
+| | |
+|:-------------------------:|:-------------------------:|
+|<img width="1604" alt="screen shot" src="img/original_cat.jpeg"> S1: Original Cat |<img width="235" alt="screen shot" src="img/original_pikachu.jpeg"> S1: Original Pikachu|   
+| <img width="1604" alt="screen shot" src="img/sobel_cat.jpeg"> S2: Sobel Cat|<img width="1350" alt="screen shot" src="img/sobel_pikachu.jpeg"> S2: Sobel Pikachu|
 
 This is the output of Task 6.2:
 When the S1 button of the LaunchPad is pressed, it displays the next original image, and the LED stays OFF. When S2 is pressed, it then displays the sobel version of the current image, and the LED is ON. After a second button press of the S2 button, it will display my name, "Feranmi Falodun," as well as my favorite color, which is Navy Blue, and the LED stays OFF. 
 
 Results of Task 6.2:
-![original cat 2](images/results/.png)
-![sobel cat 2](images/results/.png)
-![original pikachu 2](images/results/.png)
-![sobel pikachu 2](images/results/.png)
-![name and color](images/results/.png)
+
+| | | |
+|:-------------------------:|:-------------------------:|:-------------------------:|
+|<img width="1604" alt="screen shot" src="img/original_cat.jpeg"> S1: Original Cat|<img width="160" alt="screen shot" src="img/original_pikachu.jpeg"> S1: Original Pikachu| <img width="1350" alt="screen shot" src="img/name_favcolor.jpeg">  Name and Color|  
+| <img width="1604" alt="screen shot" src="img/sobel_cat.jpeg"> S2: Sobel Cat|<img width="1350" alt="screen shot" src="img/sobel_pikachu.jpeg"> S2: Sobel Pikachu|
+
+
+
 
 ### Known Issues and Limitations
 As far as the lab is concerned, it was a trivial process of programming the MSP432 LaunchPad to include the SPI Interface, and implementing the Tasks.
