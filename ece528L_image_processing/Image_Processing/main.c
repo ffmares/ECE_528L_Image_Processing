@@ -16,6 +16,8 @@
  *      - Press S1 (P1.1) to cycle original images: Cat -> Pikachu -> Cat (LED1 off)
  *      - Press S2 (P1.4) to compute and display the selected image's Sobel edges
  *        using one shared edge buffer (LED1 on)
+ *      - Press S2 again to alternate between edges and Feranmi on white above
+ *        navy blue (LED1 stays on). S1 resets the next S2 press to edges.
  *
  * The ST7735 uses the following SPI configuration:
  *  - SPI Mode 0
@@ -56,7 +58,6 @@
 #define NUMBER_OF_IMAGES    2
 static const uint16_t *images[NUMBER_OF_IMAGES] = {cat, pikachu};
 
-// Both images are 128 x 142; share one 36,352-byte edge buffer to fit SRAM.
 static uint16_t edge_image[CAT_WIDTH * CAT_HEIGHT];
 
 /**
@@ -196,9 +197,40 @@ void Shapes_Test()
 }
 
 /**
- * @brief Runs the LCD tests, then handles Task 6.1 image selection.
+ * @brief Displays Feranmi in black on a white upper half and navy blue below.
+ * Uses size-2 characters and fills both halves to clear the previous screen.
+ * @param None
+ * @return None
+ */
+void Display_Name_And_Color(void)
+{
+    const char first_name[] = "Feranmi";
+    const char last_name[] = "Falodun";
+
+    uint16_t favorite_color = ST7735_Color565(0, 0, 128); // Navy blue
+
+    ST7735_FillRect(0, ST7735_TFTHEIGHT / 2, ST7735_TFTWIDTH,
+                    ST7735_TFTHEIGHT / 2, favorite_color);
+
+    ST7735_FillRect(0, 0, ST7735_TFTWIDTH, ST7735_TFTHEIGHT / 2, ST7735_WHITE);
+
+    for (int i = 0; first_name[i] != '\0'; i++)
+    {
+        ST7735_DrawCharS(4 + i * 12, 20, first_name[i], ST7735_BLACK, ST7735_WHITE, 2);
+    }
+    for (int i = 0; last_name[i] != '\0'; i++)
+    {
+        ST7735_DrawCharS(4 + i * 12, 44, last_name[i], ST7735_BLACK, ST7735_WHITE, 2);
+    }
+
+
+}
+
+/**
+ * @brief Runs the LCD tests, then handles Tasks 6.1 and 6.2 image selection.
  * S1 advances to the next original image and turns LED1 off. S2 computes
- * the selected image's edges into a shared buffer and turns LED1 on.
+ * the selected image's edges, then alternates with the name/color screen.
+ * LED1 stays on for both S2 screens. S1 resets the next S2 press to edges.
  * Previous button bits detect new presses so holding a button does not repeat.
  * @param None
  * @return Does not return.
@@ -239,9 +271,10 @@ int main(void)
     Shapes_Test();
 
     uint8_t image_index = 0;
+    uint8_t show_name_next = 0; // The first S2 press must display edges.
     uint8_t previous_button_status = Get_Buttons_Status();
 
-    printf("Displaying original image (S1: next image, S2: edges)\n");
+    printf("Displaying original image (S1: next image, S2: edges/name)\n");
     Display_Cat_Image(images[image_index], "Current: Original");
     LED1_Output(0);
 
@@ -253,15 +286,24 @@ int main(void)
         if ((button_status == S1_PRESSED) && (previous_button_status & 0x02))
         {
             image_index = (image_index + 1) % NUMBER_OF_IMAGES;
+            show_name_next = 0;
             printf("Displaying original image %u\n", (unsigned int)image_index);
             Display_Cat_Image(images[image_index], "Current: Original");
             LED1_Output(0);
         }
         else if ((button_status == S2_PRESSED) && (previous_button_status & 0x10))
         {
-            printf("Applying Sobel edge detection to image %u\n", (unsigned int)image_index);
-            Edge_Detection_Sobel(images[image_index], edge_image, CAT_WIDTH, CAT_HEIGHT);
-            Display_Cat_Image(edge_image, "Current: Edges");
+            if (show_name_next)
+            {
+                Display_Name_And_Color();
+            }
+            else
+            {
+                printf("Applying Sobel edge detection to image %u\n", (unsigned int)image_index);
+                Edge_Detection_Sobel(images[image_index], edge_image, CAT_WIDTH, CAT_HEIGHT);
+                Display_Cat_Image(edge_image, "Current: Edges");
+            }
+            show_name_next = !show_name_next;
             LED1_Output(1);
         }
 
