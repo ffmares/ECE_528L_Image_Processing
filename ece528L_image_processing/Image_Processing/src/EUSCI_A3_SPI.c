@@ -22,6 +22,61 @@
 
 void EUSCI_A3_SPI_Init(uint8_t chip_select_mode, uint32_t clock_frequency)
 {
+    // ST7735 SPI Initialization
+    P9->SEL0 |= 0xE0;
+    P9->SEL1 &= ~0xE0;
+
+    // Configure the P9.4 pin (TFT_CS) as an output GPIO pin and initialize its output
+    // to high, since the chip select signal is active low
+    P9->SEL0 &= ~0x10;
+    P9->SEL1 &= ~0x10;
+    P9->DIR |= 0x10;
+    P9->OUT |= 0x10;
+
+    // Hold the module in the reset state by setting the UCWRST bit (Bit 0)
+    EUSCI_A3->CTLW0 |= 0x01;
+
+    // Select SPI Mode 0
+    EUSCI_A3->CTLW0 |= 0x8000;
+    EUSCI_A3->CTLW0 &= ~0x4000;
+
+    // Set the bit order to MSB
+    EUSCI_A3->CTLW0 |= 0x2000;
+
+    // Select 8-bit character length
+    EUSCI_A3->CTLW0 &= ~0x1000;
+
+    // Select the master mode by setting the UCMST bit
+    EUSCI_A3->CTLW0 |= 0x0800;
+
+    // Select 4-pin SPI with an active low UCSTE signal
+    EUSCI_A3->CTLW0 |= 0x0400;
+    EUSCI_A3->CTLW0 &= ~0x0200;
+
+    // Enable synchronous mode by setting the UCSYNC bit
+    EUSCI_A3->CTLW0 |= 0x0100;
+
+    // Configure the EUSCI_A3 module to use SMCLK
+    EUSCI_A3->CTLW0 |=0x00C0;
+
+    // Configure the UCSTE pin to generate the enable signal for a 4-wire slave
+    EUSCI_A3->CTLW0 |= 0x0002;
+
+    // Set the SCLK frequency
+    EUSCI_A3->BRW = 3;
+
+    // Disable the Transmit Complete Interrupt and the Start Bit interrupt
+    EUSCI_A3->IE &= ~0x0C;
+    EUSCI_A3->IE |= 0x03;
+
+    // Release the EUSCI_A3 module from the reset state
+    EUSCI_A3->CTLW0 &= ~0x01;
+
+    P9->SEL0 &= ~0x48;
+    P9->SEL1 &= ~0x48;
+    P9->DIR |= 0x48;
+    P9->OUT |= 0x48;
+
     // If chip_select_mode is 1, configure the P9.4 pin (Chip Select) to use the
     // primary module function and be controlled by the STE pin to generate
     // the Chip Select signal automatically
@@ -144,4 +199,18 @@ void EUSCI_A3_SPI_Data_Write(uint8_t data)
     // Write the data to the Transmit Buffer (UCAxTXBUF)
     // Writing to the UCAxTXBUF will clear the UCTXIFG flag
     EUSCI_A3->TXBUF = data;
+}
+
+void static spiwrite(uint8_t c) {
+    EUSCI_A3_SPI_Data_Wrtie(c);         // P9.4 0 0
+    (void)EUSCI_A3_SPI_Data_Read();     // P9.6 = 0
+}
+void static writecommand(uint8_t c) {
+    TFT_CS_LOW();       // P9.4 = 0
+    DC_COMMAND();       // P9.6 = 0
+    spiwrite(c);
+}
+void static writedata(uint8_t c) {
+    DC_DATA();          // P9.6 = 1
+    spiwrite(c);
 }
