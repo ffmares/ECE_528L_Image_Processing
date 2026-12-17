@@ -44,7 +44,7 @@ Procedure for Task 6.1:
 Results of Task 6.1:
 | | |
 |:-------------------------:|:-------------------------:|
-|<img width="1604" alt="screen shot" src="img/original_cat.jpeg"> S1: Original Cat |<img width="235" alt="screen shot" src="img/original_pikachu.jpeg"> S1: Original Pikachu|   
+|<img width="1604" alt="screen shot" src="img/original_cat.jpeg"> S1: Original Cat |<img width="250" alt="screen shot" src="img/original_pikachu.jpeg"> S1: Original Pikachu|   
 | <img width="1604" alt="screen shot" src="img/sobel_cat.jpeg"> S2: Sobel Cat|<img width="1350" alt="screen shot" src="img/sobel_pikachu.jpeg"> S2: Sobel Pikachu|
 
 This is the output of Task 6.2:
@@ -54,7 +54,7 @@ Results of Task 6.2:
 
 | | | |
 |:-------------------------:|:-------------------------:|:-------------------------:|
-|<img width="1604" alt="screen shot" src="img/original_cat.jpeg"> S1: Original Cat|<img width="160" alt="screen shot" src="img/original_pikachu.jpeg"> S1: Original Pikachu| <img width="1350" alt="screen shot" src="img/name_favcolor.jpeg">  Name and Color|  
+|<img width="1604" alt="screen shot" src="img/original_cat.jpeg"> S1: Original Cat|<img width="170" alt="screen shot" src="img/original_pikachu.jpeg"> S1: Original Pikachu| <img width="1350" alt="screen shot" src="img/name_favcolor.jpeg">  S2(again): Name and Color|  
 | <img width="1604" alt="screen shot" src="img/sobel_cat.jpeg"> S2: Sobel Cat|<img width="1350" alt="screen shot" src="img/sobel_pikachu.jpeg"> S2: Sobel Pikachu|
 
 
@@ -69,12 +69,11 @@ An issue was attempting to store an edge detected copy of both the cat and pikac
                    
 | Lab Report Contributions| Group Member | Implementation Contributions | Group Member |
 | ---- | ------------ | ------- | ------- |
-|Overview | Feranmi | Source Code | Brandon & Feranmi |
-| Components Used | Feranmi | Robot Demonstration | Brandon & Feranmi |
-| Analysis and Results | Brandon | Oscilliscope Testing | Brandon |
-| Known Issues and Limitations | Brandon | bug fixes to code |
-| Author Contribution | Brandon & Feranmi |
-| References | Feranmi |
+|Overview | Feranmi | Source Code | Brendan & Feranmi |
+| Components Used | Feranmi & Brendan | Robot Demonstration | Brendan & Feranmi |
+| Analysis and Results | Feranmi |  bug fixes to code | Feranmi
+| Known Issues and Limitations | Brendan | Author Contribution | Brendan & Feranmi |
+
 
 ### References
 [1] Texas Instruments, MSP432P401R SimpleLink Microcontroller LaunchPad Development Kit (MSP-EXP432P401R) User’s Guide, SLAU597F, rev. F, Mar. 2018. Accessed: Oct. 9, 2026. [Online]. Available: LaunchPad user’s guide.
