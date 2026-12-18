@@ -69,10 +69,10 @@ An issue was attempting to store an edge detected copy of both the cat and pikac
                    
 | Lab Report Contributions| Group Member | Implementation Contributions | Group Member |
 | ---- | ------------ | ------- | ------- |
-|Overview | Feranmi | Source Code | Brendan & Feranmi |
-| Components Used | Feranmi & Brendan | Robot Demonstration | Brendan & Feranmi |
-| Analysis and Results | Feranmi |  bug fixes to code | Feranmi
-| Known Issues and Limitations | Brendan | Author Contribution | Brendan & Feranmi |
+| Overview | Feranmi | Source Code | Feranmi |
+| Components Used | Feranmi & Brendan | Robot Demonstration | Feranmi |
+| Analysis and Results | Feranmi | Known Issues and Limitations | Feranmi | 
+| Author Contribution | Brendan & Feranmi |
 
 
 ### References
